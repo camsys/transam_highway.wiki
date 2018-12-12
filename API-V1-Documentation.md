@@ -28,7 +28,7 @@ Example:
 /api/v1/associations?class=ChannelConditionType
 
 ### Response
-If successful, will return a user data hash. For example:
+If successful, will return association objects array. For example:
 
 ```
 {
@@ -42,5 +42,229 @@ If successful, will return a user data hash. For example:
 }
 ```
 # Bridges
+## 1. Index
+
+### Description
+Return list of bridges
+
+### Url
+    GET api/v1/bridges
+
+### Request
+Request contains the following parameters in URL:
+* page _number_ [OPTIONAL]
+* page_size _number_ [OPTIONAL]
+
+
+Example:
+
+/api/v1/bridges?page=1&page_size=10
+
+### Response
+If successful, will return bridges data array. For example:
+
+```
+{
+    "status": "success",
+    "data": [
+        {
+            "object_key": "A3EL4CAAE47E",
+            "organization_id": 1,
+            "transam_assetible_type": "HighwayStructure",
+            "asset_subtype_id": 3,
+            "asset_tag": "first_brdige",
+            "description": "",
+            "external_id": "",
+            "asset_subtype": "Slab",
+            "in_service_date": "01/02/2019"
+        }
+    ]
+}
+```
+## 2. Show
+
+### Description
+Get bridge profile
+
+### Url
+    GET api/v1/bridges/{bridge_key}
+
+### Request
+Request contains the following parameters in URL:
+* bridge_key _string_ [REQUIRED]
+
+
+Example:
+
+/api/v1/bridges/A3EL4CAAE47E
+
+### Response
+If successful, will return bridges data array. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "bridge": {
+            "object_key": "A3EL4CAAE47E",
+            "organization_id": 1,
+            "organization": "CDOT",
+            "asset_tag": "first_brdige",
+            "external_id": "",
+            "description": "",
+            "manufacture_year": null,
+            "latitude": null,
+            "longitude": null,
+            "address": "1",
+            "city": null,
+            "county": null,
+            "state": null,
+            "zip": null,
+            "route_number": null,
+            "features_intersected": null,
+            "facility_carried": "",
+            "structure_number": null,
+            "location_description": null,
+            "num_spans_main": null,
+            "num_spans_approach": null,
+            "length": null,
+            "inspection_frequency": null,
+            "fracture_critical_inspection_required": null,
+            "fracture_critical_inspection_frequency": null,
+            "underwater_inspection_required": null,
+            "underwater_inspection_frequency": null,
+            "other_special_inspection_required": null,
+            "other_special_inspection_frequency": null,
+            "border_bridge_state": null,
+            "border_bridge_pcnt_responsibility": null,
+            "border_bridge_structure_number": null,
+            "is_temporary": null,
+            "inspection_date": null,
+            "fracture_critical_inspection_date": null,
+            "underwater_inspection_date": null,
+            "other_special_inspection_date": null,
+            "route_signing_prefix_id": 1,
+            "route_signing_prefix": "Interstate",
+            "operational_status_type_id": 1,
+            "operational_status_type": "Open",
+            "main_span_material_type_id": null,
+            "main_span_material_type": null,
+            "main_span_design_construction_type_id": null,
+            "main_span_design_construction_type": null,
+            "approach_spans_material_type_id": null,
+            "approach_spans_material_type": null,
+            "approach_spans_design_construction_type_id": null,
+            "approach_spans_design_construction_type": null,
+            "deck_condition_rating_type_id": null,
+            "deck_condition_rating_type": null,
+            "superstructure_condition_rating_type_id": null,
+            "superstructure_condition_rating_type": null,
+            "substructure_condition_rating_type_id": null,
+            "substructure_condition_rating_type": null,
+            "channel_condition_type_id": null,
+            "channel_condition_type": null,
+            "structural_appraisal_rating_type_id": null,
+            "structural_appraisal_rating_type": null,
+            "deck_geometry_appraisal_rating_type_id": null,
+            "deck_geometry_appraisal_rating_type": null,
+            "underclearance_appraisal_rating_type_id": null,
+            "underclearance_appraisal_rating_type": null,
+            "waterway_appraisal_rating_type_id": null,
+            "waterway_appraisal_rating_type": null,
+            "approach_alignment_appraisal_rating_type_id": null,
+            "approach_alignment_appraisal_rating_type": null,
+            "strahnet_designation_type_id": null,
+            "strahnet_designation_type": null,
+            "deck_structure_type_id": null,
+            "deck_structure_type": null,
+            "wearing_surface_type_id": null,
+            "wearing_surface_type": null,
+            "membrane_type_id": null,
+            "membrane_type": null,
+            "deck_protection_type_id": null,
+            "deck_protection_type": null,
+            "scour_critical_bridge_type_id": null,
+            "scour_critical_bridge_type": null
+        }
+    }
+}
+```
+## 3. Create
+
+### Description
+Create bridge
+
+### Url
+    POST api/v1/bridges
+
+### Request
+Request contains the following parameters:
+* bridge[organization_id] _number_ [REQUIRED]
+* bridge[asset_subtype_id] _number_ [REQUIRED]
+* bridge[asset_tag] _string_ [REQUIRED]
+* bridge[purchase_cost] _number_ [REQUIRED]
+* bridge[purchased_new] _boolean_ [REQUIRED]
+* bridge[purchase_date] _string_ [REQUIRED]
+* bridge[in_service_date] _string_ [REQUIRED]
+
+Example:
+
+/api/v1/bridges
+
+### Response
+If successful, will return bridges data array (see response in Bridges#Show). 
+
+## 4. Update
+
+### Description
+Update bridge
+
+### Url
+    PATCH/PUT api/v1/bridges/{bridge_key}
+
+### Request
+Request must contain following parameters in URL:
+* bridge_key _string_ [REQUIRED]
+
+Request can contain following parameters:
+* bridge[organization_id] _number_ 
+* bridge[asset_subtype_id] _number_ 
+* bridge[asset_tag] _string_ 
+* bridge[purchase_cost] _number_ 
+* bridge[purchased_new] _boolean_ 
+* bridge[purchase_date] _string_ 
+* bridge[in_service_date] _string_ 
+
+Example:
+
+/api/v1/bridges/A3EL4CAAE47E
+
+### Response
+If successful, will return bridges data array (see response in Bridges#Show). 
+
+## 5. Destroy
+
+### Description
+Destroy bridge record
+
+### Url
+   DELETE api/v1/bridges/{bridge_key}
+
+### Request
+Request must contain following parameters in URL:
+* bridge_key _string_ [REQUIRED]
+
+Example:
+
+/api/v1/bridges/A3EL4CAAE47E
+
+### Response
+If successful, will return following:
+```
+{
+    "status": "success",
+    "data": {}
+}
+``` 
 
 # Highway Structures
