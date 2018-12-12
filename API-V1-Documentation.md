@@ -234,6 +234,32 @@ Request can contain following parameters:
 * bridge[purchased_new] _boolean_ 
 * bridge[purchase_date] _string_ 
 * bridge[in_service_date] _string_ 
+* bridge[facility_carried] _string_
+* bridge[operational_status_type_id,
+* bridge[main_span_material_type_id,
+* bridge[main_span_design_construction_type_id] _number_ 
+* bridge[approach_spans_material_type_id] _number_ 
+* bridge[approach_spans_design_construction_type_id] _number_ 
+* bridge[num_spans_main] _number_ 
+* bridge[num_spans_approach] _number_ 
+* bridge[deck_condition_rating_type_id] _number_ 
+* bridge[superstructure_condition_rating_type_id] _number_ 
+* bridge[substructure_condition_rating_type_id] _number_ 
+* bridge[channel_condition_type_id] _number_ 
+* bridge[structural_appraisal_rating_type_id] _number_ 
+* bridge[deck_geometry_appraisal_rating_type_id] _number_ 
+* bridge[underclearance_appraisal_rating_type_id] _number_ 
+* bridge[waterway_appraisal_rating_type_id] _number_ 
+* bridge[approach_alignment_appraisal_rating_type_id] _number_ 
+* bridge[border_bridge_state] _string_ 
+* bridge[border_bridge_pcnt_responsibility] _number_ 
+* bridge[border_bridge_structure_number] _number_ 
+* bridge[strahnet_designation_type_id] _number_ 
+* bridge[deck_structure_type_id] _number_ 
+* bridge[wearing_surface_type_id] _number_ 
+* bridge[membrane_type_id] _number_ 
+* bridge[deck_protection_type_id] _number_ 
+* bridge[scour_critical_bridge_type_id] _number_ 
 
 Example:
 
