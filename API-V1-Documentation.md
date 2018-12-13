@@ -66,8 +66,8 @@ If successful, will return bridges data array. For example:
 ```
 {
     "status": "success",
-    "data": [
-        {
+    "data": {
+        "bridges": [{
             "object_key": "A3EL4CAAE47E",
             "organization_id": 1,
             "transam_assetible_type": "HighwayStructure",
@@ -77,8 +77,8 @@ If successful, will return bridges data array. For example:
             "external_id": "",
             "asset_subtype": "Slab",
             "in_service_date": "01/02/2019"
-        }
-    ]
+        }]
+    }
 }
 ```
 ## 2. Show
