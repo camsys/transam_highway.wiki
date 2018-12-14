@@ -123,7 +123,6 @@ If successful, will return bridges data array. For example:
             "route_number": null,
             "features_intersected": null,
             "facility_carried": "",
-            "structure_number": null,
             "location_description": null,
             "num_spans_main": null,
             "num_spans_approach": null,
