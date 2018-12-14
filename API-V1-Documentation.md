@@ -19,7 +19,7 @@ Given association class name, return list of association data
     GET api/v1/associations
 
 ### Request
-Request must contain the following parameters:
+Request must contain following parameters:
 
 * class _str_ [REQUIRED]
 
@@ -51,7 +51,7 @@ Return list of bridges
     GET api/v1/bridges
 
 ### Request
-Request contains the following parameters in URL:
+Request contains following parameters in URL:
 * page _number_ [OPTIONAL]
 * page_size _number_ [OPTIONAL]
 
@@ -90,7 +90,7 @@ Get bridge profile
     GET api/v1/bridges/{bridge_key}
 
 ### Request
-Request contains the following parameters in URL:
+Request contains following parameters in URL:
 * bridge_key _string_ [REQUIRED]
 
 
@@ -197,7 +197,7 @@ Create bridge
     POST api/v1/bridges
 
 ### Request
-Request contains the following parameters:
+Request contains following parameters:
 * bridge[organization_id] _number_ [REQUIRED]
 * bridge[asset_subtype_id] _number_ [REQUIRED]
 * bridge[asset_tag] _string_ [REQUIRED]
