@@ -21,9 +21,9 @@ Given association class name, return list of association data
 ### Request
 Request must contain following parameters:
 
-* class _str_ [REQUIRED]
+* class _str_ [OPTIONAL, will return all associations data if class parameter is not provided, see example 2]
 
-Example:
+Example 1:
 
 /api/v1/associations?class=ChannelConditionType
 
@@ -34,12 +34,45 @@ If successful, will return association objects array. For example:
 {
     "status": "success",
     "data": {
-        "associations": [{
+        "ChannelConditionType": [{
             "id": 1,
             "name": "test condition type"
         }]
     }
 }
+```
+Example 2:
+
+/api/v1/associations
+
+### Response
+If successful, will return all associations data. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "associations": {
+            "ChannelConditionType": [
+                {
+                    "id": 1,
+                    "name": "test condition type"
+                }
+            ],
+            "BridgeAppraisalRatingType": [
+                {
+                    "id": 1,
+                    "name": "Not Applicable",
+                    "code": "N",
+                    "description": null,
+                    "active": true
+                }
+            ]
+            ...
+        }
+    }
+}
+
 ```
 # Bridges
 ## 1. Index
