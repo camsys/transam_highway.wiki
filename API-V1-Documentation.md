@@ -19,7 +19,7 @@ Given association class name, return list of association data
     GET api/v1/associations
 
 ### Request
-Request must contain following parameters:
+Request contains following parameters:
 
 * class _str_ [OPTIONAL, will return all associations data if class parameter is not provided, see example 2]
 
