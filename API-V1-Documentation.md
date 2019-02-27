@@ -3,6 +3,8 @@
 1. [[Associations|API-V1-Documentation#associations]]
 1. [[Bridges|API-V1-Documentation#bridges]]
 1. [[Highway Structures|API-V1-Documentation#highway-structures]]
+1. [[Element Definitions|API-V1-Documentation#element-definitions]]
+1. [[Defect Definitions|API-V1-Documentation#defect-definitions]]
 1. [[Reference Data|API-V1-Documentation#reference-data]]
 
 
@@ -332,4 +334,159 @@ If successful, will return following:
 ``` 
 
 # Highway Structures
+## 1. Index
+
+### Description
+Return list of highway structures
+
+### Url
+    GET api/v1/highway_structures
+
+Example:
+
+/api/v1/highway_structures
+
+### Response
+If successful, will return data array. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "highway_structures": [{
+                "object_key": "A45D606CL2GI",
+                "organization_id": 1,
+                "transam_assetible_type": "HighwayStructure",
+                "asset_subtype_id": 2,
+                "asset_tag": "TEST_ASSET_TAG",
+                "description": "Test Description",
+                "external_id": null,
+                "latitude": 30.11111,
+                "longitude": -101.1111,
+                "asset_subtype": "Beam",
+                "in_service_date": "01/26/2019"
+            }]
+    }
+}
+```
+# Element Definitions
+## 1. Index
+
+### Description
+Return list of element definitions
+
+### Url
+    GET api/v1/element_definitions
+
+Example:
+
+/api/v1/element_definitions
+
+### Response
+If successful, will return data array. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "element_definitions": [{
+                "id": 1,
+                "number": 12,
+                "long_name": "test long name",
+                "short_name": "test short name",
+                "description": "test description.",
+                "assembly_type_id": null,
+                "element_material_id": 9,
+                "element_classification_id": 1,
+                "quantity_unit": "sq feet",
+                "assembly_type": null,
+                "element_material": "Decks",
+                "element_classification": "NBE"
+            }]
+    }
+}
+```
+# Defect Definitions
+## 1. Index
+
+### Description
+Return list of defect definitions
+
+### Url
+    GET api/v1/defect_definitions
+
+Example:
+
+/api/v1/defect_definitions
+
+### Response
+If successful, will return data array. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "defect_definitions": [{
+                "id": 1,
+                "number": 1000,
+                "long_name": "test long name",
+                "short_name": "test short name",
+                "description": "test description."
+            }]
+    }
+}
+```
 # Reference Data
+## 1. Index
+
+### Description
+Return list of reference data
+
+### Url
+    GET api/v1/reference_data
+
+Example:
+
+/api/v1/reference_data
+
+### Response
+If successful, will return data array. For example:
+
+```
+{
+    "status": "success",
+    "data": {
+        "associations": {
+            "ChannelConditionType": [
+                {
+                    "id": 1,
+                    "name": "test condition type"
+                }
+            ],
+            "BridgeAppraisalRatingType": [
+                {
+                    "id": 1,
+                    "name": "Not Applicable",
+                    "code": "N",
+                    "description": null,
+                    "active": true
+                }
+            ]
+            ...
+        },
+        "highway_structures": [{
+                "object_key": "A45D606CL2GI",
+                "organization_id": 1,
+                "transam_assetible_type": "HighwayStructure",
+                "asset_subtype_id": 2,
+                "asset_tag": "TEST_ASSET_TAG",
+                "description": "Test Description",
+                "external_id": null,
+                "latitude": 30.11111,
+                "longitude": -101.1111,
+                "asset_subtype": "Beam",
+                "in_service_date": "01/26/2019"
+            }]
+    }
+}
+```
