@@ -105,6 +105,7 @@ If successful, will return bridges data array. For example:
     "data": {
         "bridges": [{
             "object_key": "A3EL4CAAE47E",
+            "guid": "3cec4054-7ad0-464e-8014-e2acce1a5d5c",
             "organization_id": 1,
             "transam_assetible_type": "HighwayStructure",
             "asset_subtype_id": 3,
@@ -143,6 +144,7 @@ If successful, will return bridges data array. For example:
     "data": {
         "bridge": {
             "object_key": "A3EL4CAAE47E",
+            "guid": "3cec4054-7ad0-464e-8014-e2acce1a5d5c",
             "organization_id": 1,
             "organization": "CDOT",
             "asset_tag": "first_brdige",
@@ -355,6 +357,7 @@ If successful, will return data array. For example:
     "data": {
         "highway_structures": [{
                 "object_key": "A45D606CL2GI",
+                "guid": "3cec4054-7ad0-464e-8014-e2acce1a5d5c",
                 "organization_id": 1,
                 "transam_assetible_type": "HighwayStructure",
                 "asset_subtype_id": 2,
