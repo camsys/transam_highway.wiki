@@ -104,10 +104,13 @@ Return list of reference data
 
 ### Url
     GET api/v1/reference_data
+### Request
+Request contains following parameters in URL:
+* limit _number_ [OPTIONAL, limit the number of structures]
 
 Example:
 
-/api/v1/reference_data
+/api/v1/reference_data?limit=10
 
 ### Response
 If successful, will return data array. For example:
