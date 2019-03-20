@@ -1,16 +1,147 @@
 # Table of Contents
 1. [[General API Notes|API-V1-Documentation#general-api-notes]]
+1. [[Inspections|API-V1-Documentation#inspections]]
+1. [[Reference Data|API-V1-Documentation#reference-data]]
 1. [[Associations|API-V1-Documentation#associations]]
 1. [[Bridges|API-V1-Documentation#bridges]]
 1. [[Highway Structures|API-V1-Documentation#highway-structures]]
 1. [[Element Definitions|API-V1-Documentation#element-definitions]]
 1. [[Defect Definitions|API-V1-Documentation#defect-definitions]]
-1. [[Reference Data|API-V1-Documentation#reference-data]]
 
 
 # General API Notes
 This is an extension to [[TransAM Core API|https://github.com/camsys/transam_core/wiki/API-V1-Documentation]]
 
+# Inspections
+## 1. Index
+
+### Description
+Get list of inspections and related structure data
+
+### Url
+    GET api/v1/inspections
+### Request
+Request contains following parameters in URL:
+* limit _number_ [OPTIONAL, limit the number of structures]
+
+Example:
+
+/api/v1/inspections?limit=10
+
+### Response
+If successful, will return data array. For example:
+
+```
+{
+	"status": "success",
+	"data": {
+		"inspections": [{
+			"id": GUID - PK
+			"structure_id": GUID
+			"date": xx/xx/xxxx 
+			...anything else you or CDOT would like us to track
+		}],
+		"elements": [{
+			"id": GUID - PK
+			"structure_id": GUID
+			"inspection_id": (GUID)
+			"parent_id" : (GUID for parent Element if this is a component)
+			...
+		}],
+		"structures": {		
+			"bridges":[{
+				"id": GUID - PK, //ID for this record
+				"latitude": decimal,
+				"longitude": decimal,
+				"object_key": string,
+			...
+			}],
+			(other structure/asset types):[
+				{
+					"object_key": string
+					"id": GUID - PK
+					...structure info + unique type info
+				}
+			]
+		},
+		"roadways": [
+			{
+				"id": GUID - PK,
+				"structure_id": GUID - FK
+				... all other info
+			}
+		],
+		"bridge_conditions": [{
+			"id": GUID,
+			"bridge_id": GUID -FK,
+			"inspection_id": GUID - FK,
+			...
+		}]
+		"images": [ 
+			{
+				"id": GUID - PK,
+				"object_key": string,
+				"feature_id": GUID - FK to any possible structure, element, etc. - whatever this photo is from, the GUID equivalent of object_key but more broad
+				"description": string,
+				"url": string,
+				...other photo info
+			}
+		],
+		"documents": [
+			{
+				(like images)
+				...other document info
+			}
+		]
+	}
+ }
+```
+# Reference Data
+## 1. Index
+
+### Description
+Return list of reference data
+
+### Url
+    GET api/v1/reference_data
+
+Example:
+
+/api/v1/reference_data
+
+### Response
+If successful, will return data array. For example:
+
+```
+{
+	"status": success,
+	"data": {
+		"structures": [
+			{
+				//basic structure info as in assets api right now for initial/basic data population
+			}
+		]
+		"element_definitions": [{
+			"id": GUID - PK,
+			...		
+		}],
+		"defect_definitions": [{
+			"id": GUID - PK,
+			...
+		}],
+		"element_defect_definitions":[
+			{
+				"element_definition_id": GUID - FK,
+				"defect_definition_id": GUID - FK
+			}			
+		],
+		"associations": [
+		{
+			 //same as associations#index response
+		}]	
+	}
+ }
+```
 # Associations
 
 ## 1. Index
@@ -435,60 +566,6 @@ If successful, will return data array. For example:
                 "long_name": "test long name",
                 "short_name": "test short name",
                 "description": "test description."
-            }]
-    }
-}
-```
-# Reference Data
-## 1. Index
-
-### Description
-Return list of reference data
-
-### Url
-    GET api/v1/reference_data
-
-Example:
-
-/api/v1/reference_data
-
-### Response
-If successful, will return data array. For example:
-
-```
-{
-    "status": "success",
-    "data": {
-        "associations": {
-            "ChannelConditionType": [
-                {
-                    "id": 1,
-                    "name": "test condition type"
-                }
-            ],
-            "BridgeAppraisalRatingType": [
-                {
-                    "id": 1,
-                    "name": "Not Applicable",
-                    "code": "N",
-                    "description": null,
-                    "active": true
-                }
-            ]
-            ...
-        },
-        "highway_structures": [{
-                "object_key": "A45D606CL2GI",
-                "organization_id": 1,
-                "transam_assetible_type": "HighwayStructure",
-                "asset_subtype_id": 2,
-                "asset_tag": "TEST_ASSET_TAG",
-                "description": "Test Description",
-                "external_id": null,
-                "latitude": 30.11111,
-                "longitude": -101.1111,
-                "asset_subtype": "Beam",
-                "in_service_date": "01/26/2019"
             }]
     }
 }
