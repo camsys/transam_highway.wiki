@@ -125,17 +125,17 @@ If successful, will return data array. For example:
 			}
 		]
 		"element_definitions": [{
-			"id": GUID - PK,
+			"id": int - PK,
 			...		
 		}],
 		"defect_definitions": [{
-			"id": GUID - PK,
+			"id": int - PK,
 			...
 		}],
 		"element_defect_definitions":[
 			{
-				"element_definition_id": GUID - FK,
-				"defect_definition_id": GUID - FK
+				"element_definition_id": int - FK,
+				"defect_definition_id": int - FK
 			}			
 		],
 		"associations": [
