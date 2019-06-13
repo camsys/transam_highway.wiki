@@ -96,6 +96,77 @@ If successful, will return data array. For example:
 	}
  }
 ```
+## 2. Update Inspection
+
+### Description
+Update a specific inspection with field data
+
+### Url
+    PUT/PATCH api/v1/inspections/{inspection_key}
+
+### Request
+* content type: application/json
+* sample request body:
+```
+{
+    "inspection": {
+        "id": "7663cd9e-c7a7-411b-b4c2-fa479e79020a",
+        "weather": "sunny",
+        "temperature": "80",
+        "notes": "updated weather and tempatature"
+    },
+    "elements": [
+        {
+            "id": "1a8326a4-7fe6-42ca-a5ac-ce6bb6af4843", 
+            "quantity": 1234,
+            "notes": "updated quantity",
+            "change_type": "UPDATE"
+        },
+        {
+            "id": "ffd90897-3570-45f8-8659-31250095a194",
+            "element_definition_id": 96,
+            "quantity": 170,
+            "notes": "this is a new element",
+            "change_type": "ADD"
+        },
+        {
+            "id": "a7838f6a-3725-46a9-9f28-9f930e314f84",
+            "change_type": "REMOVE"
+        }
+    ],
+    "defects": [
+        {
+            "id": "5493f8a7-525c-4a5c-bbd1-1d8d41c4da1f",
+            "condition_state_2_quantity": 28,
+            "total_quantity": 28,
+            "notes": "updated cs2 quantity",
+            "change_type": "UPDATE"
+        },
+        {
+            "id": "87838f6a-3725-46a9-9f28-9f930e314f84",
+            "defect_definition_id": 4,
+            "condition_state_1_quantity": 0,
+            "condition_state_2_quantity": 11,
+            "condition_state_3_quantity": 0,
+            "condition_state_4_quantity": 0,
+            "total_quantity": 11,
+            "notes": "this is a new defect",
+            "change_type": "ADD"
+        },
+        {
+            "id": "a7838f6a-3725-46a9-9f28-9f930e314f84",
+            "change_type": "REMOVE"
+        }
+    ],
+    "bridge_condition": {
+        "id": "7663cd9e-c7a7-411b-b4c2-fa479e79020a",
+        "operational_status_type_id": 2
+    }
+}
+```
+### Response
+Return basic data of the inspection
+
 # Reference Data
 ## 1. Index
 
