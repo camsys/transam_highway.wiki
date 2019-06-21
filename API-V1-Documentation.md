@@ -82,9 +82,15 @@ If successful, will return data array. For example:
 				"id": GUID - PK,
 				"object_key": string,
 				"feature_id": GUID - FK to any possible structure, element, etc. - whatever this photo is from, the GUID equivalent of object_key but more broad
+				"type": string, // TransamAsset (for highway structures), Inspection, Element, Defect
 				"description": string,
 				"url": string,
-				...other photo info
+				"file_name": string, // original image file name
+				"latitude": decimal,
+				"longitude": decimal,
+				"condition_state": string, //for Defect: CS-1, CS-2, CS-3, CS-4
+				"is_primary": boolean
+
 			}
 		],
 		"documents": [
