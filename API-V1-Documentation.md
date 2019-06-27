@@ -10,7 +10,7 @@
 
 
 # General API Notes
-This is an extension to [[TransAM Core API|https://github.com/camsys/transam_core/wiki/API-V1-Documentation]]
+This is an extension to [[TransAM Core API|https://github.com/camsys/transam_core/wiki/API-V1-Documentation]]. 
 
 # Inspections
 ## 1. Index
@@ -37,9 +37,18 @@ If successful, will return data array. For example:
 	"data": {
 		"inspections": [{
 			"id": GUID - PK
-			"structure_id": GUID
-			"date": xx/xx/xxxx 
-			...anything else you or CDOT would like us to track
+			"highway_structure_id": GUID
+			"event_datetime": xx/xx/xxxx 
+                        "object_key": XXXX99999XX
+                        "weather": null,
+                        "temperature": null,
+                        "notes": "Date 6/4/2015 - \nTine:  11:50 AM   Temp:  66 Degrees   Weather:  High clouds, breeze",
+                        "inspection_type_id": 1,
+                        "inspection_type": "Regular NBI inspection",
+                        "status": "final",
+                        "calculated_inspection_due_date": "2015-06-03",
+                        "inspectors": [],
+                        "inspector_emails": []			
 		}],
 		"elements": [{
 			"id": GUID - PK
