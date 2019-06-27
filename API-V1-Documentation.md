@@ -114,10 +114,10 @@ If successful, will return data array. For example:
 ## 2. Update Inspection
 
 ### Description
-Update a specific inspection with field data
+Update a specific inspection with field data. Referenced by object_key as returned in the GET inspections response.
 
 ### Url
-    PUT/PATCH api/v1/inspections/{inspection_key}
+    PUT/PATCH api/v1/inspections/{object_key}
 
 ### Request
 * content type: application/json
@@ -128,7 +128,7 @@ Update a specific inspection with field data
         "id": "7663cd9e-c7a7-411b-b4c2-fa479e79020a",
         "weather": "sunny",
         "temperature": "80",
-        "notes": "updated weather and tempatature"
+        "notes": "updated weather and temperature"
     },
     "elements": [
         {
