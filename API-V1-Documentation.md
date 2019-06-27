@@ -179,6 +179,10 @@ Update a specific inspection with field data. Referenced by object_key as return
     }
 }
 ```
+"change_type" should be one of "ADD", "UPDATE", or "REMOVE". "ADD" requires at a minimum "id" and any other parameters that would be required if adding from the UI. "UPDATE" requires the "id". Only fields included in the request (and "updated_at") will be updated. "REMOVE" only requires "id".
+
+For inspection and bridge_condition, the "id" fields are optional as they are uniquely identified by the object_key passed to the method, but could be included as an extra level of validation. 
+
 ### Response
 Return basic data of the inspection
 
