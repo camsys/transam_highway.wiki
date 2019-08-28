@@ -35,6 +35,12 @@ If successful, will return data array. For example:
 {
 	"status": "success",
 	"data": {
+		"users": [{
+			"id": 12,
+			"name": "Kirun Agarwal",
+			"email": "kirun.agarwal@state.co.us",
+			"organization_id": 1
+		}],
 		"inspections": [{
 			"id": GUID - PK
 			"highway_structure_id": GUID
