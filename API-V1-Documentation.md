@@ -53,8 +53,11 @@ If successful, will return data array. For example:
                         "inspection_type": "Regular NBI inspection",
                         "status": "final",
                         "calculated_inspection_due_date": "2015-06-03",
-                        "inspectors": [],
-                        "inspector_emails": []			
+                        "inspector_ids": [
+				{
+					"id": 33
+				},			
+			],			
 		}],
 		"elements": [{
 			"id": GUID - PK
@@ -91,7 +94,13 @@ If successful, will return data array. For example:
 			"bridge_id": GUID -FK,
 			"inspection_id": GUID - FK,
 			...
-		}]
+		}],
+		"culvert_conditions": [{
+			"id": GUID,
+			"highway_structure_id": GUID -FK,
+			"inspection_id": GUID - FK,
+			...
+		}],
 		"images": [ 
 			{
 				"id": GUID - PK,
@@ -113,7 +122,26 @@ If successful, will return data array. For example:
 				(like images)
 				...other document info
 			}
-		]
+		],
+		"streambed_profiles":[
+			{
+				"id": GUID,
+				"highway_structure_id": GUID -FK,
+				"inspection_id": GUID - FK,
+				"date": "xx/xx/xxxx",
+				"water_level": decimal
+			}
+		],
+		"streambed_profile_points":[
+			{
+				"id": GUID,
+				"profile_id": GUID,
+				"distance": decimal,
+				"value": "decimal"
+			}
+		],
+		"roadbeds":[],
+		"roadbed_lines":[]
 	}
  }
 ```
