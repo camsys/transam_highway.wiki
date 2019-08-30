@@ -7,6 +7,7 @@
 1. [[Highway Structures|API-V1-Documentation#highway-structures]]
 1. [[Element Definitions|API-V1-Documentation#element-definitions]]
 1. [[Defect Definitions|API-V1-Documentation#defect-definitions]]
+1. [[Images|API-V1-Documentation#images]]
 
 
 # General API Notes
@@ -697,3 +698,60 @@ If successful, will return data array. For example:
     }
 }
 ```
+# Images
+## Notes
+TransAM Highway extends the TransAM Core [Images API](https://github.com/camsys/transam_core/wiki/Images). 
+
+## 1. Index
+### Response
+If successful, will return an image array containing additional Highway specific fields.
+
+```
+{
+    "status": "success",
+    "data": {
+        "images": [
+           {
+                "id": "5349ef60-ed3b-4bfd-927b-f4aed46c899b",
+                "type": "Inspection",
+                "structure_id": "f9d54606-c8e9-404f-bf92-ab101388d9e4",
+                "feature_id": null,
+                "inspection_id": "f9d54606-c8e9-404f-bf92-ab101388d9e4",
+                "object_key": "A745L9ALJC00",
+                "description": "",
+                "latitude": 38.83,
+                "longitude": -108.801,
+                "condition_state": "CS-2",
+                "is_primary": true,
+                "file_name": "ae580fde-2b53-4b4b-9329-ba0f3a0d5f7b.jpg",
+                "original_file_name": "thumb_rust.jpg",
+                "url": "http://transam-cdot-simsa-dev-s3.camsys-apps.com.s3.amazonaws.com/image_uploads/A745L9ALJC00/ae580fde-2b53-4b4b-9329-ba0f3a0d5f7b.jpg",
+                "constrained_url": "http://transam-cdot-simsa-dev-s3.camsys-apps.com.s3.amazonaws.com/image_uploads/A745L9ALJC00/constrained_ae580fde-2b53-4b4b-9329-ba0f3a0d5f7b.jpg",
+                "category": "Inventory (Other)",
+                "direction": "SE",
+                "datetime": "2019-08-29T17:53:00.000-04:00"
+            }
+       ]
+    }
+}
+```
+"url" contains a copy of the original file while "constrained_url" contains an image that has been proportionally resized so its greatest dimension is no greater than 1200 pixels.
+
+## 2. Create
+
+### Request
+The request supports the following additional optional parameters in the POST Body:
+
+* is_primary _bool_ [OPTIONAL]
+* direction _string_ [OPTIONAL] (N NE E SE S SW W NW)
+* condition_state _string_ [OPTIONAL]
+* datetime _ISO formatted string_ [OPTIONAL]
+
+datetime must be in one of two formats: "YYYY-MM-DD HH:mm" or "YYYY-MM-DD hh:mm tt". That is, the time can be in either 24-hour or am/pm format.
+
+## 3. Update
+
+### Request
+The request supports the same additional optional parameters as for Create.
+
+
