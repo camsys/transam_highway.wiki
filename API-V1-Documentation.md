@@ -61,11 +61,27 @@ If successful, will return data array. For example:
 			],			
 		}],
 		"elements": [{
-			"id": GUID - PK
-			"structure_id": GUID
-			"inspection_id": (GUID)
+			"id": GUID - PK,
+			"highway_structure_id": GUID,
+			"element_definition_id":
 			"parent_id" : (GUID for parent Element if this is a component)
-			...
+			"inspection_id": (GUID)
+			"quantity":
+			"notes":
+		}],
+		"defects": [{
+			"id": "a65eb588-5cd5-48a1-ae7c-e3e3c1793e39",
+			"element_id": "aca810f2-4535-4e3c-81c1-4bde09a27078",
+			"defect_definition_id": 9,
+			"inspection_id": "40d91c73-39b8-4ec0-9985-d217708ca402",
+			"highway_structure_id": "727aab0f-a60f-4db9-897d-66cd1ee7e9d7",
+			"condition_state_1_quantity": 0.0,
+			"condition_state_2_quantity": 5.0,
+			"condition_state_3_quantity": 3.0,
+			"condition_state_4_quantity": 0.0,
+			"total_quantity": 8.0,
+			"notes": "See Element 241 comments."
+
 		}],
 		"structures": {		
 			"bridges":[{
@@ -102,47 +118,73 @@ If successful, will return data array. For example:
 			"inspection_id": GUID - FK,
 			...
 		}],
-		"images": [ 
-			{
-				"id": GUID - PK,
-				"object_key": string,
-				"feature_id": GUID - FK to any possible structure, element, etc. - whatever this photo is from, the GUID equivalent of object_key but more broad
-				"type": string, // TransamAsset (for highway structures), Inspection, Element, Defect
-				"description": string,
-				"url": string,
-				"file_name": string, // original image file name
-				"latitude": decimal,
-				"longitude": decimal,
-				"condition_state": string, //for Defect: CS-1, CS-2, CS-3, CS-4
-				"is_primary": boolean
-
-			}
-		],
-		"documents": [
-			{
+		"images": [{
+			"id": "470d513f-3fe5-4256-9dfb-32305d37e331",
+			"type": "Element",
+			"structure_id": "44eda472-9ce6-4ab0-afcb-b2be19b069c3",
+			"feature_id": "413bf1f5-8d9b-429b-9ac5-00c989f6d856",
+			"inspection_id": "18d26733-fe8b-4b59-8283-6c0b2ffec532",
+			"object_key": "A75CAE0E48DI",
+			"description": "Element Image",
+			"latitude": null,
+			"longitude": null,
+			"condition_state": null,
+			"is_primary": null,
+			"file_name": "d7c8b234-93c8-43d1-9850-ae898ff7e8f4.JPG",
+			"original_file_name": "",
+			"url":,
+			"constrained_url": ,
+			"category": "Element",
+			"direction": "",
+			"datetime": "2019-09-03T10:35:58.481-04:00"			
+		}],
+		"documents": [{
 				(like images)
 				...other document info
-			}
-		],
-		"streambed_profiles":[
-			{
-				"id": GUID,
-				"highway_structure_id": GUID -FK,
-				"inspection_id": GUID - FK,
-				"date": "xx/xx/xxxx",
-				"water_level": decimal
-			}
-		],
-		"streambed_profile_points":[
-			{
-				"id": GUID,
-				"profile_id": GUID,
-				"distance": decimal,
-				"value": "decimal"
-			}
-		],
-		"roadbeds":[],
-		"roadbed_lines":[]
+		}],
+		"streambed_profiles":[{
+			"id": GUID,
+			"highway_structure_id": GUID -FK,
+			"inspection_id": GUID - FK,
+			"date": "xx/xx/xxxx",
+			"water_level": decimal
+		}],
+		"streambed_profile_points":[{
+			"id": GUID,
+			"profile_id": GUID,
+			"distance": decimal,
+			"value": "decimal"
+		}],
+		"roadbeds":[{
+			"id": "62966530-46ba-45e9-a4c0-f6219b4db8b2",
+			"name": "testing",
+			"roadway_id": "53b20da4-094a-4314-9517-50af0b6563c3",
+			"direction": "N",
+			"number_of_lines": 2
+            	}],
+		"roadbed_lines":[{
+			"id": "a58cd12d-a29c-4cea-b6b4-6f25d54645bc",
+			"roadbed_id": "62966530-46ba-45e9-a4c0-f6219b4db8b2",
+			"inspection_id": "b954ac09-5694-4649-8225-a2902a63d626",
+			"number": 0,
+			"entry": null,
+			"exit": 2.0,
+			"no_restriction": false,
+			"does_not_exist": true
+		}],
+		"maintenance_items":[{
+			"id": null,
+			"highway_structure_id": "44eda472-9ce6-4ab0-afcb-b2be19b069c3",
+			"priority": "ERF - Yellow",
+			"status": "pending",
+			"location": "Superstructure",
+			"recommendation": "Replace or strengthen girder connections",
+			"notes": "Overdue test",
+			"order_date": "2019-09-03",
+			"timeline": "2019-08-01",
+			"date_completed": null
+		}]
+
 	}
  }
 ```
