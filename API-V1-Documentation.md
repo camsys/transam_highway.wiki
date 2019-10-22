@@ -769,7 +769,7 @@ If successful, will return an image array containing additional Highway specific
                 "original_file_name": "thumb_rust.jpg",
                 "url": "http://transam-cdot-simsa-dev-s3.camsys-apps.com.s3.amazonaws.com/image_uploads/A745L9ALJC00/ae580fde-2b53-4b4b-9329-ba0f3a0d5f7b.jpg",
                 "constrained_url": "http://transam-cdot-simsa-dev-s3.camsys-apps.com.s3.amazonaws.com/image_uploads/A745L9ALJC00/constrained_ae580fde-2b53-4b4b-9329-ba0f3a0d5f7b.jpg",
-               "image_classification_id": 18,
+                "image_classification_id": 18,
                 "direction": "SE",
                 "datetime": "2019-08-29T17:53:00.000-04:00"
             }
