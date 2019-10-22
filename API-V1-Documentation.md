@@ -795,7 +795,7 @@ The request supports the following additional optional parameters in the POST Bo
 
 If you explicitly specify a “type” of “Defect”, “Element”, “Inspection”, or “HighwayStructure”, then the new image will be associated with the object referenced by “feature_id”, “feature_id”, “inspection_id”, or “structure_id” respectively.
 
-If “type” is missing or not one of the above types, then the code will try to infer the object from the endpoint url e.g. /api/v1/highway_structures/<object key>/images or  /api/v1/inspections/<object key>/images.
+If “type” is missing or not one of the above types, then the code will try to infer the object from the endpoint url e.g. /api/v1/highway_structures/\<object key\>/images or  /api/v1/inspections/\<object key\>/images.
 
 For “Defect” and “Element”, any “image_classification_id” parameter will be overridden and the classification forced to “Defect” or “Element”.
 
