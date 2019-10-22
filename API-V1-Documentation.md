@@ -785,16 +785,30 @@ If successful, will return an image array containing additional Highway specific
 The request supports the following additional optional parameters in the POST Body:
 
 * type _string_ [OPTIONAL] (HighwayStructure|Inspection|Element|Defect)
+* feature_id _string_ [OPTIONAL] (guid)
+* inspection_id _string_ [OPTIONAL] (guid)
+* structure_id _string_ [OPTIONAL] (guid)
 * is_primary _bool_ [OPTIONAL]
 * direction _string_ [OPTIONAL] (N NE E SE S SW W NW)
 * condition_state _string_ [OPTIONAL]
 * datetime _ISO formatted string_ [OPTIONAL]
+
+If you explicitly specify a “type” of “Defect”, “Element”, “Inspection”, or “HighwayStructure”, then the new image will be associated with the object referenced by “feature_id”, “feature_id”, “inspection_id”, or “structure_id” respectively.
+
+If “type” is missing or not one of the above types, then the code will try to infer the object from the endpoint url e.g. /api/v1/highway_structures/<object key>/images or  /api/v1/inspections/<object key>/images.
+
+For “Defect” and “Element”, any “image_classification_id” parameter will be overridden and the classification forced to “Defect” or “Element”.
 
 datetime must be in one of two formats: "YYYY-MM-DD HH:mm" or "YYYY-MM-DD hh:mm tt". That is, the time can be in either 24-hour or am/pm format.
 
 ## 3. Update
 
 ### Request
-The request supports the same additional optional parameters as for Create.
+The request supports the following additional optional parameters in the POST Body:
+
+* is_primary _bool_ [OPTIONAL]
+* direction _string_ [OPTIONAL] (N NE E SE S SW W NW)
+* condition_state _string_ [OPTIONAL]
+* datetime _ISO formatted string_ [OPTIONAL]
 
 
