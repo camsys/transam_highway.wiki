@@ -134,7 +134,7 @@ If successful, will return data array. For example:
 			"original_file_name": "",
 			"url":,
 			"constrained_url": ,
-			"category": "Element",
+			"image_classification_id": 18,
 			"direction": "",
 			"datetime": "2019-09-03T10:35:58.481-04:00"			
 		}],
@@ -769,7 +769,7 @@ If successful, will return an image array containing additional Highway specific
                 "original_file_name": "thumb_rust.jpg",
                 "url": "http://transam-cdot-simsa-dev-s3.camsys-apps.com.s3.amazonaws.com/image_uploads/A745L9ALJC00/ae580fde-2b53-4b4b-9329-ba0f3a0d5f7b.jpg",
                 "constrained_url": "http://transam-cdot-simsa-dev-s3.camsys-apps.com.s3.amazonaws.com/image_uploads/A745L9ALJC00/constrained_ae580fde-2b53-4b4b-9329-ba0f3a0d5f7b.jpg",
-                "category": "Inventory (Other)",
+               "image_classification_id": 18,
                 "direction": "SE",
                 "datetime": "2019-08-29T17:53:00.000-04:00"
             }
@@ -784,6 +784,7 @@ If successful, will return an image array containing additional Highway specific
 ### Request
 The request supports the following additional optional parameters in the POST Body:
 
+* type _string_ [OPTIONAL] (HighwayStructure|Inspection|Element|Defect)
 * is_primary _bool_ [OPTIONAL]
 * direction _string_ [OPTIONAL] (N NE E SE S SW W NW)
 * condition_state _string_ [OPTIONAL]
