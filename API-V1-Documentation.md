@@ -784,6 +784,7 @@ If successful, will return an image array containing additional Highway specific
 ### Request
 The request supports the following additional optional parameters in the POST Body:
 
+* id _string_ [OPTIONAL] (guid)
 * type _string_ [OPTIONAL] (HighwayStructure|Inspection|Element|Defect)
 * feature_id _string_ [OPTIONAL] (guid)
 * inspection_id _string_ [OPTIONAL] (guid)
@@ -792,6 +793,8 @@ The request supports the following additional optional parameters in the POST Bo
 * direction _string_ [OPTIONAL] (N NE E SE S SW W NW)
 * condition_state _string_ [OPTIONAL]
 * datetime _ISO formatted string_ [OPTIONAL]
+
+If you explicitly specify an id, then the guid of the create image will be set to that id.
 
 If you explicitly specify a “type” of “Defect”, “Element”, “Inspection”, or “HighwayStructure”, then the new image will be associated with the object referenced by “feature_id”, “feature_id”, “inspection_id”, or “structure_id” respectively.
 
