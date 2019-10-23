@@ -83,6 +83,17 @@ If successful, will return data array. For example:
 			"notes": "See Element 241 comments."
 
 		}],
+                "defect_locations": [
+                    {
+                        "id": "9cfb0c21-6abe-4943-ad96-f90f07defe8d",
+                        "defect_id": "a65eb588-5cd5-48a1-ae7c-e3e3c1793e39",
+                        "quantity": 2.4,
+                        "location_description": "location",
+                        "location_distance": 1,
+                        "condition_state": "CS-2",
+                        "note": "a note"
+                    }
+                ],
 		"structures": {		
 			"bridges":[{
 				"id": GUID - PK, //ID for this record
@@ -248,6 +259,18 @@ Update a specific inspection with field data. Referenced by object_key as return
         {
             "id": "a7838f6a-3725-46a9-9f28-9f930e314f84",
             "change_type": "REMOVE"
+        }
+    ],
+    "defect_locations": [
+        {
+            "id": "9cfb0c21-6abe-4943-ad96-f90f07defe8d",
+            "defect_id": "87838f6a-3725-46a9-9f28-9f930e314f84",
+            "quantity": 2.4,
+            "location_description": "location",
+            "location_distance": 1,
+            "condition_state": "CS-2",
+            "note": "a note",
+            "change_type": "ADD"
         }
     ],
     "bridge_condition": {
@@ -785,7 +808,7 @@ If successful, will return an image array containing additional Highway specific
 The request supports the following additional optional parameters in the POST Body:
 
 * id _string_ [OPTIONAL] (guid)
-* type _string_ [OPTIONAL] (HighwayStructure|Inspection|Element|Defect)
+* type _string_ [OPTIONAL] (HighwayStructure|Inspection|Element|Defect|DefectLocation)
 * feature_id _string_ [OPTIONAL] (guid)
 * inspection_id _string_ [OPTIONAL] (guid)
 * structure_id _string_ [OPTIONAL] (guid)
@@ -796,11 +819,11 @@ The request supports the following additional optional parameters in the POST Bo
 
 If you explicitly specify an id, then the guid of the create image will be set to that id.
 
-If you explicitly specify a “type” of “Defect”, “Element”, “Inspection”, or “HighwayStructure”, then the new image will be associated with the object referenced by “feature_id”, “feature_id”, “inspection_id”, or “structure_id” respectively.
+If you explicitly specify a “type” of "DefectLocation", “Defect”, “Element”, “Inspection”, or “HighwayStructure”, then the new image will be associated with the object referenced by “feature_id”, “feature_id”, “feature_id”, “inspection_id”, or “structure_id” respectively.
 
 If “type” is missing or not one of the above types, then the code will try to infer the object from the endpoint url e.g. /api/v1/highway_structures/\<object key\>/images or  /api/v1/inspections/\<object key\>/images.
 
-For “Defect” and “Element”, any “image_classification_id” parameter will be overridden and the classification forced to “Defect” or “Element”.
+For "DefectLocation", “Defect” and “Element”, any “image_classification_id” parameter will be overridden and the classification forced to "DefectLocation", “Defect” or “Element”.
 
 datetime must be in one of two formats: "YYYY-MM-DD HH:mm" or "YYYY-MM-DD hh:mm tt". That is, the time can be in either 24-hour or am/pm format.
 
