@@ -129,6 +129,12 @@ If successful, will return data array. For example:
 			"inspection_id": GUID - FK,
 			...
 		}],
+                "ancillary_conditions: [{
+			"id": GUID,
+			"highway_structure_id": GUID -FK,
+			"inspection_id": GUID - FK,
+			...
+                }],
 		"images": [{
 			"id": "470d513f-3fe5-4256-9dfb-32305d37e331",
 			"type": "Element",
@@ -276,7 +282,13 @@ Update a specific inspection with field data. Referenced by object_key as return
     "bridge_condition": {
         "id": "7663cd9e-c7a7-411b-b4c2-fa479e79020a",
         "operational_status_type_id": 2
-    }
+    },
+    "ancillary_condition": {
+        "id": "32698592-8089-4cff-9c06-738043925c73",
+        "approach_rail_safety_type_id": 3,
+        "approach_rail_end_safety_type_id": 3,
+        "ancillary_condition_type_id": 5
+    },
 }
 ```
 "change_type" should be one of "ADD", "UPDATE", or "REMOVE". "ADD" requires at a minimum "id" and any other parameters that would be required if adding from the UI. "UPDATE" requires the "id". Only fields included in the request (and "updated_at") will be updated. "REMOVE" only requires "id".
@@ -838,3 +850,5 @@ The request supports the following additional optional parameters in the POST Bo
 * datetime _ISO formatted string_ [OPTIONAL]
 
 
+
+***
