@@ -100,6 +100,18 @@ If successful, will return data array. For example:
 				"latitude": decimal,
 				"longitude": decimal,
 				"object_key": string,
+                                ...
+                                "inspection_type_settings": [
+                                    {
+                                        "inspection_type_id": 3,
+                                        "inspection_type": "Underwater",
+                                        "object_key": string,
+                                        "is_required": boolean,
+                                        "frequency_months": integer
+                                        "description": string
+                                    }
+                                ],
+                                ...
 			...
 			}],
 			(other structure/asset types):[
@@ -850,5 +862,9 @@ The request supports the following additional optional parameters in the POST Bo
 * datetime _ISO formatted string_ [OPTIONAL]
 
 
+
+***
+
+***
 
 ***
