@@ -293,7 +293,8 @@ Update a specific inspection with field data. Referenced by object_key as return
     ],
     "bridge_condition": {
         "id": "7663cd9e-c7a7-411b-b4c2-fa479e79020a",
-        "operational_status_type_id": 2
+        "operational_status_type_id": 2,
+        "change_type": "UPDATE"
     },
     "ancillary_condition": {
         "id": "32698592-8089-4cff-9c06-738043925c73",
@@ -301,6 +302,64 @@ Update a specific inspection with field data. Referenced by object_key as return
         "approach_rail_end_safety_type_id": 3,
         "ancillary_condition_type_id": 5
     },
+    "streambed_profiles": [
+      {
+        "id": "0cff95fd-f7f3-48ae-a167-73719089ec92",
+        "inspection_id": "807abef1-ba54-4bf5-b36c-0c09388af7e5",
+        "highway_structure_id": "a922e4d0-4d87-4e4b-8400-3364a4a1ae22",
+        "date": "2018-09-05T09:33:50",
+        "water_level": 4,
+        "change_type": "ADD"
+      }
+    ],
+    "streambed_profile_points": [
+      {
+        "id": "d282236b-d155-406a-b076-ae30b5f06184",
+        "profile_id": "0cff95fd-f7f3-48ae-a167-73719089ec92",
+        "distance": 5,
+        "value": 4,
+        "change_type": "ADD"
+      },
+      {
+        "id": "a68ae03e-0d22-4c78-8a55-0db1bb6b25ab",
+        "profile_id": "0cff95fd-f7f3-48ae-a167-73719089ec92",
+        "distance": 10,
+        "value": 4,
+        "change_type": "ADD"
+      }
+    ]
+  "roadbeds":[{
+    "id": "62966530-46ba-45e9-a4c0-f6219b4db8b2",
+    "name": "testing",
+    "roadway_id": "53b20da4-094a-4314-9517-50af0b6563c3",
+    "direction": "N",
+    "number_of_lines": 2,
+    "change_type": "ADD"
+  }],
+  "roadbed_lines":[{
+    "id": "a58cd12d-a29c-4cea-b6b4-6f25d54645bc",
+    "roadbed_id": "62966530-46ba-45e9-a4c0-f6219b4db8b2",
+    "inspection_id": "b954ac09-5694-4649-8225-a2902a63d626",
+    "number": 0,
+    "entry": null,
+    "exit": 2.0,
+    "no_restriction": false,
+    "does_not_exist": true,
+    "change_type": "ADD"
+  }],
+  "maintenance_items":[{
+    "id": null,
+    "highway_structure_id": "44eda472-9ce6-4ab0-afcb-b2be19b069c3",
+    "priority": "ERF - Yellow",
+    "status": "pending",
+    "location": "Superstructure",
+    "recommendation": "Replace or strengthen girder connections",
+    "notes": "Overdue test",
+    "order_date": "2019-09-03",
+    "timeline": "2019-08-01",
+    "date_completed": null,
+    "change_type": "ADD"
+  }]
 }
 ```
 "change_type" should be one of "ADD", "UPDATE", or "REMOVE". "ADD" requires at a minimum "id" and any other parameters that would be required if adding from the UI. "UPDATE" requires the "id". Only fields included in the request (and "updated_at") will be updated. "REMOVE" only requires "id".
@@ -333,11 +392,22 @@ If successful, will return data array. For example:
 {
 	"status": success,
 	"data": {
+		"associations": [
+		{
+			 // same as associations#index response
+		}],
+                "organizations": [
+                {
+                        "id": int - PK,
+                        "name": string,
+                        "short_name": string
+                }],
 		"structures": [
 			{
-				//basic structure info as in assets api right now for initial/basic data population
+				// basic structure info as in assets api
+                                // for initial/basic data population
 			}
-		]
+		],
 		"element_definitions": [{
 			"id": int - PK,
 			...		
@@ -352,10 +422,6 @@ If successful, will return data array. For example:
 				"defect_definition_id": int - FK
 			}			
 		],
-		"associations": [
-		{
-			 //same as associations#index response
-		}]	
 	}
  }
 ```
